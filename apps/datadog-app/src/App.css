@@ -1,0 +1,13 @@
+.search {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: 520px;
+    margin-bottom: 24px;
+}
+
+.search-field {
+    flex: 1;
+    display: grid;
+    gap: 4px;
+}

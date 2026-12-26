@@ -1,0 +1,7 @@
+{
+    "$schema": "https://unpkg.com/@datadog/create-apps/dist/datadog-app.config.schema.json",
+    "datadogSite": "datadoghq.com",
+    "id": "947fbb5a-b529-42a6-9c5f-f386c329f82c",
+    "name": "First Response",
+    "tags": ["template:minimal"]
+}
