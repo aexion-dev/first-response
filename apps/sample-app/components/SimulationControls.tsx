@@ -1,9 +1,15 @@
 'use client';
 
 import { useState } from 'react';
+import type { Outage } from '@/lib/analytics';
 import { rumEnabled } from '@/lib/rum';
 
-type Props = { initialOutage: boolean; onChange: () => void };
+const STATUS: Record<Outage, string> = {
+  analytics: 'Analytics API is returning 503',
+  products: 'Top products API is returning 503',
+};
+
+type Props = { initialOutage: Outage | null; onChange: () => void };
 
 /** Demo-only strip, kept apart from the dashboard a customer would see. */
 export function SimulationControls({ initialOutage, onChange }: Props) {
@@ -11,13 +17,22 @@ export function SimulationControls({ initialOutage, onChange }: Props) {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  async function toggle() {
+  async function change(next: Outage | null) {
     setBusy(true);
     setFailed(false);
     try {
-      const response = await fetch('/api/simulation', { method: outage ? 'DELETE' : 'POST' });
+      const response = await fetch(
+        '/api/simulation',
+        next
+          ? {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ outage: next }),
+            }
+          : { method: 'DELETE' },
+      );
       if (!response.ok) throw new Error(`Simulation request failed with status ${response.status}`);
-      setOutage(!outage);
+      setOutage(next);
       onChange();
     } catch {
       setFailed(true);
@@ -33,13 +48,26 @@ export function SimulationControls({ initialOutage, onChange }: Props) {
         {failed
           ? 'Couldn’t change the simulation. Try again.'
           : outage
-            ? 'Analytics API is returning 503'
-            : 'Analytics API is working'}
+            ? STATUS[outage]
+            : 'All APIs are working'}
       </p>
       <p>Datadog: {rumEnabled ? 'configured' : 'not configured'}</p>
-      <button type="button" onClick={toggle} disabled={busy}>
-        {outage ? 'Restore the API' : 'Start API outage'}
-      </button>
+      <div className="simulation-actions">
+        {outage ? (
+          <button type="button" onClick={() => change(null)} disabled={busy}>
+            Restore the API
+          </button>
+        ) : (
+          <>
+            <button type="button" onClick={() => change('products')} disabled={busy}>
+              Start product outage
+            </button>
+            <button type="button" onClick={() => change('analytics')} disabled={busy}>
+              Start API outage
+            </button>
+          </>
+        )}
+      </div>
     </aside>
   );
 }
