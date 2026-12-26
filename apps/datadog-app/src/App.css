@@ -1,3 +1,9 @@
+/* DRUIDS sets its font on its own components only, so plain text needs it too. */
+body {
+    font-family: NotoSans, 'Lucida Grande', 'Lucida Sans Unicode', Arial, sans-serif;
+    font-size: 13px;
+}
+
 .search {
     display: flex;
     align-items: flex-end;
@@ -10,4 +16,126 @@
     flex: 1;
     display: grid;
     gap: 4px;
+}
+
+.release-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.release-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    margin: 24px 0 32px;
+}
+
+.release-facts dt {
+    margin-bottom: 4px;
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+.release-facts dd {
+    margin: 0;
+}
+
+.release-section {
+    margin-top: 32px;
+}
+
+.release-section > h3 {
+    margin-bottom: 12px;
+}
+
+.description {
+    max-width: 80ch;
+    line-height: 1.5;
+    overflow-x: auto;
+}
+
+.description h4,
+.description h5 {
+    margin: 20px 0 6px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.description p,
+.description ul,
+.description table {
+    margin: 0 0 12px;
+}
+
+.description ul {
+    padding-left: 20px;
+    list-style: disc;
+}
+
+.description table {
+    border-collapse: collapse;
+}
+
+.description th,
+.description td {
+    padding: 6px 16px 6px 0;
+    border-bottom: 1px solid rgb(128 128 128 / 30%);
+    text-align: left;
+    vertical-align: top;
+}
+
+.file {
+    border: 1px solid rgb(128 128 128 / 30%);
+    border-radius: 4px;
+}
+
+.file + .file {
+    margin-top: 8px;
+}
+
+.file summary {
+    padding: 8px 12px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.file summary span {
+    margin-left: 12px;
+    white-space: nowrap;
+}
+
+.file-size {
+    font-variant-numeric: tabular-nums;
+}
+
+.file pre {
+    margin: 0;
+    padding: 8px 0;
+    border-top: 1px solid rgb(128 128 128 / 30%);
+    overflow-x: auto;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.file pre span {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+    padding: 0 12px;
+}
+
+/* The + and - at the start of each line carry the meaning. Color only supports it. */
+.line-added {
+    background: rgb(46 160 67 / 15%);
+}
+
+.line-removed {
+    background: rgb(248 81 73 / 15%);
+}
+
+.line-position {
+    opacity: 0.75;
 }
