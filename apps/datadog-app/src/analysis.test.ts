@@ -4,7 +4,6 @@ import {
     checkBasis,
     isComplete,
     isCorrect,
-    usableQuestions,
     type Finding,
     type Question,
 } from './analysis';
@@ -27,7 +26,6 @@ const question: Question = {
     prompt: '',
     options: ['a', 'b'],
     correctOption: 1,
-    basedOn: real,
     explanation: '',
 };
 
@@ -36,11 +34,6 @@ test('a finding needs every quote to be real', () => {
     expect(checkBasis(finding('assumption', [real]), files)).toBe('assumption');
     expect(checkBasis(finding('seen', [real, invented]), files)).toBe('unsupported');
     expect(checkBasis(finding('seen', []), files)).toBe('unsupported');
-});
-
-test('drops questions whose answer relies on code that is no longer there', () => {
-    const stale = { ...question, basedOn: invented };
-    expect(usableQuestions([question, stale], files)).toEqual([question]);
 });
 
 test('only the correct option is right', () => {
@@ -54,13 +47,7 @@ test('the check is complete only when every question is answered', () => {
     expect(isComplete([question], { q: 0 })).toBe(true);
 });
 
-test('the sample analysis is consistent', () => {
-    const { findings, questions } = sampleAnalysis;
-    for (const item of questions) {
-        expect(item.options[item.correctOption]).toBeDefined();
-        expect(new Set(item.options).size).toBe(item.options.length);
-    }
-    for (const list of [findings, questions]) {
-        expect(new Set(list.map(({ id }) => id)).size).toBe(list.length);
-    }
+test('every scenario has its own ID', () => {
+    const ids = sampleAnalysis.findings.map(({ id }) => id);
+    expect(new Set(ids).size).toBe(ids.length);
 });

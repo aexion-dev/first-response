@@ -7,34 +7,30 @@ import { useEffect, useRef, useState } from 'react';
 
 import type { Answers } from './analysis';
 import { ErrorSearch } from './ErrorSearch';
-import { KnowledgeCheck } from './KnowledgeCheck';
 import { Loader } from './Loader';
 import { Ownership } from './Ownership';
 import { getOwnership } from './ownership.backend';
+import { PracticeIncident } from './PracticeIncident';
 import { getReleaseOverview, type ReleaseOverview as Release } from './pullRequest.backend';
 import { ReleaseOverview } from './ReleaseOverview';
 import { sampleAnalysis } from './sampleAnalysis';
 import { Scenarios } from './Scenarios';
 import { StepList } from './StepList';
-import { STEPS, type StepId } from './steps';
+import type { StepId } from './steps';
 
-function readLocation(): { step: StepId; showErrors: boolean } {
+/** Links to a single error open the error search. */
+function linksToErrors(): boolean {
     const params = new URLSearchParams(window.location.search);
-    const view = params.get('view');
-    return {
-        step: STEPS.find(({ id }) => id === view)?.id ?? 'release',
-        // Links to a single error open the error search.
-        showErrors: params.has('errorId') || view === 'errors',
-    };
+    return params.has('errorId') || params.get('view') === 'errors';
 }
 
 function App() {
-    const [{ step, showErrors }, setLocation] = useState(readLocation);
-    // Progress lives here so it survives moving between steps. Nothing is saved.
-    const [read, setRead] = useState<StepId[]>([]);
+    const [step, setStep] = useState<StepId>('release');
+    const [showErrors, setShowErrors] = useState(linksToErrors);
+    // Progress lives here so it survives moving between steps. Nothing is saved, so a refresh
+    // starts over.
+    const [finished, setFinished] = useState<StepId[]>([]);
     const [answers, setAnswers] = useState<Answers>({});
-    const [submitted, setSubmitted] = useState(false);
-    const [finished, setFinished] = useState(false);
 
     const content = useRef<HTMLDivElement>(null);
     const view = showErrors ? 'errors' : step;
@@ -46,19 +42,22 @@ function App() {
         content.current?.focus({ preventScroll: true });
     }, [view]);
 
-    function open(next: StepId | 'errors') {
+    function toggleErrors(show: boolean) {
         const url = new URL(window.location.href);
         url.searchParams.delete('errorId');
-        url.searchParams.set('view', next);
+        if (show) url.searchParams.set('view', 'errors');
+        else url.searchParams.delete('view');
         window.history.replaceState(null, '', url);
-        setLocation(
-            next === 'errors' ? { step, showErrors: true } : { step: next, showErrors: false },
-        );
+        setShowErrors(show);
     }
 
-    function finishReading(next: StepId) {
-        setRead((steps) => [...steps, step]);
-        open(next);
+    function finish(id: StepId) {
+        setFinished((ids) => (ids.includes(id) ? ids : [...ids, id]));
+    }
+
+    function goOn(next: StepId) {
+        finish(step);
+        setStep(next);
     }
 
     function renderStep(release: Release) {
@@ -67,39 +66,25 @@ function App() {
                 <>
                     <ReleaseOverview release={release} />
                     <div className="step-actions">
-                        <Button label="Continue" isPrimary onClick={() => finishReading('code')} />
-                    </div>
-                </>
-            );
-        }
-        if (sampleAnalysis.pullRequest !== release.number) {
-            return (
-                <Text as="p">
-                    There is no sample analysis for pull request #{release.number}.
-                </Text>
-            );
-        }
-        if (step === 'code') {
-            return (
-                <>
-                    <Scenarios release={release} />
-                    <div className="step-actions">
-                        <Button label="Back" onClick={() => open('release')} />
-                        <Button label="Continue" isPrimary onClick={() => finishReading('check')} />
+                        <Button label="Continue" isPrimary onClick={() => goOn('code')} />
                     </div>
                 </>
             );
         }
         return (
-            <KnowledgeCheck
-                release={release}
-                answers={answers}
-                submitted={submitted}
-                onAnswersChange={setAnswers}
-                onSubmit={() => setSubmitted(true)}
-                onBack={() => open('code')}
-                onNext={() => open('ownership')}
-            />
+            <>
+                {sampleAnalysis.pullRequest === release.number ? (
+                    <Scenarios release={release} />
+                ) : (
+                    <Text as="p">
+                        There is no sample analysis for pull request #{release.number}.
+                    </Text>
+                )}
+                <div className="step-actions">
+                    <Button label="Back" onClick={() => setStep('release')} />
+                    <Button label="Continue" isPrimary onClick={() => goOn('ownership')} />
+                </div>
+            </>
         );
     }
 
@@ -110,26 +95,29 @@ function App() {
                     First Response
                 </Text>
                 {showErrors ? (
-                    <Button label="Back to steps" onClick={() => open(step)} />
+                    <Button label="Back to steps" onClick={() => toggleErrors(false)} />
                 ) : (
-                    <Button label="Captured errors" onClick={() => open('errors')} />
+                    <Button label="Captured errors" onClick={() => toggleErrors(true)} />
                 )}
             </header>
             {!showErrors && (
                 <StepList
                     current={step}
-                    done={{
-                        release: read.includes('release'),
-                        code: read.includes('code'),
-                        check: submitted,
-                        ownership: finished,
-                    }}
-                    onSelect={open}
+                    finished={finished}
+                    onSelect={setStep}
                 />
             )}
             <div ref={content} tabIndex={-1} className="focus-target">
                 {showErrors ? (
                     <ErrorSearch />
+                ) : step === 'incident' ? (
+                    <PracticeIncident
+                        answers={answers}
+                        submitted={finished.includes('incident')}
+                        onAnswersChange={setAnswers}
+                        onSubmit={() => finish('incident')}
+                        onBack={() => setStep('ownership')}
+                    />
                 ) : step === 'ownership' ? (
                     <Loader
                         key="ownership"
@@ -140,9 +128,8 @@ function App() {
                         {(entries) => (
                             <Ownership
                                 entries={entries}
-                                finished={finished}
-                                onFinish={() => setFinished(true)}
-                                onBack={() => open('check')}
+                                onBack={() => setStep('code')}
+                                onNext={() => goOn('incident')}
                             />
                         )}
                     </Loader>
