@@ -5,7 +5,6 @@ const TOP_PRODUCTS = 'apps/sample-app/components/TopProducts.tsx';
 const ANALYTICS_ROUTE = 'apps/sample-app/app/api/analytics/route.ts';
 const PRODUCTS_ROUTE = 'apps/sample-app/app/api/top-products/route.ts';
 const ANALYTICS = 'apps/sample-app/lib/analytics.ts';
-const CLIENT = 'apps/sample-app/lib/client.ts';
 const USE_API_DATA = 'apps/sample-app/lib/useApiData.ts';
 
 /** Prepared in advance for one pull request. No AI service is called. */
@@ -80,26 +79,6 @@ export const sampleAnalysis: Analysis = {
                     note: 'Top products is calculated from the main figures.',
                     path: ANALYTICS,
                     quote: 'const { orders: total } = getAnalytics(range, region, now).totals;',
-                },
-            ],
-        },
-        {
-            id: 'status-zero',
-            title: 'Status 0 in Datadog means no reply arrived',
-            customerSees: 'The same error message as any other failure.',
-            nextStep:
-                'Find out whether other customers are affected. If it’s only one, their connection may be the cause. If it’s many, contact whoever runs the service. An error with status 200 is different: a reply arrived, but the app couldn’t read it. That one also goes to whoever runs the service.',
-            basis: 'seen',
-            evidence: [
-                {
-                    note: 'When no reply arrives, there is no status, so the app records 0.',
-                    path: USE_API_DATA,
-                    quote: 'http_status: api?.status ?? 0,',
-                },
-                {
-                    note: 'When a reply arrives but can’t be read, the app keeps its real status.',
-                    path: CLIENT,
-                    quote: "throw new ApiError(endpoint, response.status, crypto.randomUUID(), 'sent a reply that could not be read');",
                 },
             ],
         },
@@ -185,23 +164,6 @@ export const sampleAnalysis: Analysis = {
             },
             explanation:
                 'The main figures depend on lib/api.ts too. A fix that works for Top products can still break the rest of the dashboard.',
-        },
-        {
-            id: 'status-zero',
-            prompt: 'A customer reports an error in Top products. Datadog recorded status 0, meaning no reply arrived from the service. What should you do first?',
-            options: [
-                'Tell the customer their internet connection is the problem',
-                'Report a full outage',
-                'Close the report, because 0 means nothing went wrong',
-                'Find out whether other customers are affected',
-            ],
-            correctOption: 3,
-            basedOn: {
-                path: CLIENT,
-                quote: "throw new ApiError(endpoint, response.status, crypto.randomUUID(), 'sent a reply that could not be read');",
-            },
-            explanation:
-                'Status 0 can’t tell you which side the problem is on. One affected customer points to their connection. Many point to the service, so contact whoever runs it.',
         },
     ],
 };
