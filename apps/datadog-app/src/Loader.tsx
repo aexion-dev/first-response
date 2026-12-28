@@ -4,15 +4,20 @@ import { Text } from '@datadog/druids/typography/Text';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, type ReactNode } from 'react';
 
-import { getReleaseOverview, type ReleaseOverview } from './pullRequest.backend';
+type Props<T> = {
+    /** What is loading, as it reads mid-sentence, such as "the pull request". */
+    name: string;
+    load: () => Promise<T>;
+    /** Shown when loading fails. */
+    problem: string;
+    children: (data: T) => ReactNode;
+};
 
-type Props = { children: (release: ReleaseOverview) => ReactNode };
-
-/** Loads the pull request for the tabs that need it. */
-export function ReleaseLoader({ children }: Props) {
+/** Loads data once, and shows the loading and failure states. */
+export function Loader<T>({ name, load, problem, children }: Props<T>) {
     const { data, error, isFetching, refetch } = useQuery({
-        queryKey: ['release'],
-        queryFn: () => getReleaseOverview(),
+        queryKey: [name],
+        queryFn: load,
         retry: false,
     });
 
@@ -21,16 +26,12 @@ export function ReleaseLoader({ children }: Props) {
         if (error) console.error(error);
     }, [error]);
 
-    if (data) return children(data);
+    if (data !== undefined) return children(data);
     if (error && !isFetching) {
         return (
             <div role="alert">
-                <MessageBox
-                    level="danger"
-                    title="Couldn’t load the pull request"
-                    marginBottom="md"
-                >
-                    GitHub or the Datadog connection didn’t respond as expected.
+                <MessageBox level="danger" title={`Couldn’t load ${name}`} marginBottom="md">
+                    {problem}
                 </MessageBox>
                 <Button label="Try again" onClick={() => void refetch()} />
             </div>
@@ -38,7 +39,7 @@ export function ReleaseLoader({ children }: Props) {
     }
     return (
         <Text as="p" role="status">
-            Loading the pull request…
+            Loading {name}…
         </Text>
     );
 }

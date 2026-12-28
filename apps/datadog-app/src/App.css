@@ -225,7 +225,10 @@ body {
     align-items: baseline;
     justify-items: start;
     gap: 4px 8px;
-    padding: 4px 0;
+    margin-bottom: 4px;
+    padding: 6px 8px;
+    border: 1px solid transparent;
+    border-radius: 4px;
     cursor: pointer;
 }
 
@@ -233,11 +236,21 @@ body {
     grid-column: 2;
 }
 
+.choice-right {
+    border-color: var(--ui-status-success);
+    background: var(--ui-status-success-soft);
+}
+
+.choice-wrong {
+    border-color: var(--ui-status-danger);
+    background: var(--ui-status-danger-soft);
+}
+
 .explanation {
     margin-top: 12px;
 }
 
-.check-actions {
+.step-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -263,4 +276,77 @@ body {
 .quote a {
     color: inherit;
     text-decoration: underline;
+}
+
+.app-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.step-nav {
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgb(128 128 128 / 30%);
+}
+
+.steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0 12px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.step[aria-current] {
+    border-bottom-color: currentcolor;
+    font-weight: bold;
+}
+
+.step-mark {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1px solid currentcolor;
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+.step-done .step-mark {
+    border-color: #2a7e41;
+    background: #2a7e41;
+    color: #fff;
+}
+
+.step-short {
+    display: none;
+    margin: 0 0 12px;
+}
+
+/* The full list doesn't fit on a phone. Back, Continue and Skip still reach every step. */
+@media (width < 700px) {
+    .steps {
+        display: none;
+    }
+
+    .step-short {
+        display: block;
+    }
 }
