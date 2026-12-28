@@ -88,18 +88,11 @@ export function CodeUnderstanding({ release, answers, onAnswersChange }: Props) 
                             Check your understanding
                         </Text>
                         {questions.length > 0 ? (
-                            <>
-                                <Text as="p" className="prose" marginBottom="md">
-                                    {questions.length} questions about what happens when this
-                                    change fails, and what you would do. The scenarios
-                                    are hidden while you answer.
-                                </Text>
-                                <Button
-                                    label="Start knowledge check"
-                                    isPrimary
-                                    onClick={() => show(true)}
-                                />
-                            </>
+                            <Button
+                                label="Start knowledge check"
+                                isPrimary
+                                onClick={() => show(true)}
+                            />
                         ) : (
                             <Text as="p">
                                 The code behind these questions has changed, so the check
