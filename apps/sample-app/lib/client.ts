@@ -16,8 +16,9 @@ export class ApiError extends Error {
     endpoint: keyof Endpoints,
     readonly status: number,
     readonly errorId: string,
+    problem = `request failed with status ${status}`,
   ) {
-    super(`${NAMES[endpoint]} request failed with status ${status}`);
+    super(`${NAMES[endpoint]} ${problem}`);
     this.name = 'ApiError';
   }
 }
@@ -34,5 +35,10 @@ export async function fetchData<E extends keyof Endpoints>(
     const body = (await response.json().catch(() => null)) as ApiErrorBody | null;
     throw new ApiError(endpoint, response.status, body?.error?.errorId ?? crypto.randomUUID());
   }
-  return response.json();
+  try {
+    return await response.json();
+  } catch {
+    // A reply did arrive, so keep its status. Only a missing reply is reported as 0.
+    throw new ApiError(endpoint, response.status, crypto.randomUUID(), 'sent a reply that could not be read');
+  }
 }

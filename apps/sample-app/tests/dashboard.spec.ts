@@ -135,6 +135,25 @@ test('product outage: only that panel fails, the right error is reported, and Tr
   await expect(page.getByTestId('error-id')).toHaveCount(0);
 });
 
+test('a reply the app cannot read is reported with its real status, not as a missing reply', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.route('**/api/top-products*', (route) => route.fulfill({ status: 200, body: 'not json' }));
+  await page.goto('/');
+  const products = page.getByRole('region', { name: 'Top products' });
+  await expect(products.getByTestId('error-id')).toBeVisible();
+
+  await expect.poll(() => reportedErrors().length, { timeout: 45_000 }).toBeGreaterThanOrEqual(1);
+  expect(reportedErrors()).toHaveLength(1);
+  expect(reportedErrors()[0]).toMatchObject({
+    error: { message: 'Top products API sent a reply that could not be read' },
+    context: {
+      error_id: await products.getByTestId('error-id').textContent(),
+      http_status: 200,
+      endpoint: '/api/top-products',
+    },
+  });
+});
+
 test('top products load after the main figures, and show their own loading state', async ({ page }) => {
   const order: string[] = [];
   let release = () => {};
