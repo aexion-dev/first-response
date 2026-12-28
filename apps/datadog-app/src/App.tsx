@@ -5,32 +5,37 @@ import { ProminentTabList } from '@datadog/druids/nav/ProminentTabList';
 import { Text } from '@datadog/druids/typography/Text';
 import { useCallback, useState } from 'react';
 
+import { CodeUnderstanding } from './CodeUnderstanding';
 import { ErrorSearch } from './ErrorSearch';
+import type { Answers } from './analysis';
+import { ReleaseLoader } from './ReleaseLoader';
 import { ReleaseOverview } from './ReleaseOverview';
 
-type View = 'release' | 'errors';
+type View = 'release' | 'code' | 'errors';
 
 const tabs: { value: View; label: string }[] = [
     { value: 'release', label: 'Release overview' },
+    { value: 'code', label: 'Code understanding' },
     { value: 'errors', label: 'Captured errors' },
 ];
 
 function readView(): View {
     const params = new URLSearchParams(window.location.search);
     // Links to a single error predate the tabs, so they still open the error search.
-    return params.get('view') === 'errors' || params.has('errorId')
-        ? 'errors'
-        : 'release';
+    if (params.has('errorId')) return 'errors';
+    return tabs.find(({ value }) => value === params.get('view'))?.value ?? 'release';
 }
 
 function App() {
     const [view, setView] = useState(readView);
+    // Kept here so answers survive a look at another tab. Nothing is saved.
+    const [answers, setAnswers] = useState<Answers>({});
 
     const changeView = useCallback((next: View) => {
         const url = new URL(window.location.href);
         url.searchParams.delete('errorId');
-        if (next === 'errors') url.searchParams.set('view', 'errors');
-        else url.searchParams.delete('view');
+        if (next === 'release') url.searchParams.delete('view');
+        else url.searchParams.set('view', next);
         window.history.replaceState(null, '', url);
         setView(next);
     }, []);
@@ -46,7 +51,23 @@ function App() {
                 onTabChange={changeView}
                 marginBottom="lg"
             />
-            {view === 'release' ? <ReleaseOverview /> : <ErrorSearch />}
+            {view === 'errors' ? (
+                <ErrorSearch />
+            ) : (
+                <ReleaseLoader>
+                    {(release) =>
+                        view === 'release' ? (
+                            <ReleaseOverview release={release} />
+                        ) : (
+                            <CodeUnderstanding
+                                release={release}
+                                answers={answers}
+                                onAnswersChange={setAnswers}
+                            />
+                        )
+                    }
+                </ReleaseLoader>
+            )}
         </Spacing>
     );
 }
