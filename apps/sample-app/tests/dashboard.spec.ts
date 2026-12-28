@@ -92,7 +92,7 @@ test('outage: the same error ID reaches the API response, the page and RUM, then
   expect(failed).toEqual(['/api/analytics', '/api/analytics']);
 
   // RUM sends a batch when it is full, or after about 30 seconds.
-  // Exactly two in total: the top products request must not add its own error to a full outage.
+  // Exactly two in total: the Top Products request must not add its own error to a full outage.
   await expect.poll(() => reportedErrors().length, { timeout: 45_000 }).toBeGreaterThanOrEqual(2);
   expect(new Set(reportedErrors().map((e) => e.context?.error_id))).toEqual(seen);
   expect(reportedErrors()).toHaveLength(2);
@@ -108,7 +108,7 @@ test('outage: the same error ID reaches the API response, the page and RUM, then
 test('product outage: only that panel fails, the right error is reported, and Try again recovers', async ({ page }) => {
   test.setTimeout(90_000);
   await page.goto('/');
-  const products = page.getByRole('region', { name: 'Top products' });
+  const products = page.getByRole('region', { name: 'Top Products' });
   const productTable = page.getByRole('region', { name: 'Top product data' });
   await expect(productTable).toBeVisible();
 
@@ -124,7 +124,7 @@ test('product outage: only that panel fails, the right error is reported, and Tr
   await expect.poll(() => reportedErrors().length, { timeout: 45_000 }).toBeGreaterThanOrEqual(1);
   expect(reportedErrors()).toHaveLength(1);
   expect(reportedErrors()[0]).toMatchObject({
-    error: { source: 'custom', message: 'Top products API request failed with status 503' },
+    error: { source: 'custom', message: 'Top Products API request failed with status 503' },
     context: { error_id: error.errorId, http_status: 503, endpoint: '/api/top-products' },
   });
 
@@ -139,13 +139,13 @@ test('a reply the app cannot read is reported with its real status, not as a mis
   test.setTimeout(90_000);
   await page.route('**/api/top-products*', (route) => route.fulfill({ status: 200, body: 'not json' }));
   await page.goto('/');
-  const products = page.getByRole('region', { name: 'Top products' });
+  const products = page.getByRole('region', { name: 'Top Products' });
   await expect(products.getByTestId('error-id')).toBeVisible();
 
   await expect.poll(() => reportedErrors().length, { timeout: 45_000 }).toBeGreaterThanOrEqual(1);
   expect(reportedErrors()).toHaveLength(1);
   expect(reportedErrors()[0]).toMatchObject({
-    error: { message: 'Top products API sent a reply that could not be read' },
+    error: { message: 'Top Products API sent a reply that could not be read' },
     context: {
       error_id: await products.getByTestId('error-id').textContent(),
       http_status: 200,
@@ -154,7 +154,7 @@ test('a reply the app cannot read is reported with its real status, not as a mis
   });
 });
 
-test('top products load after the main figures, and show their own loading state', async ({ page }) => {
+test('Top Products load after the main figures, and show their own loading state', async ({ page }) => {
   const order: string[] = [];
   let release = () => {};
   const held = new Promise<void>((resolve) => (release = resolve));
@@ -168,14 +168,14 @@ test('top products load after the main figures, and show their own loading state
     await route.continue();
   });
   await page.goto('/');
-  await expect(page.getByText('Loading top products')).toBeAttached();
+  await expect(page.getByText('Loading Top Products')).toBeAttached();
   await expect(page.getByRole('region', { name: 'Channel data' })).toBeVisible();
   expect(order).toEqual(['main loaded', 'products requested']);
   release();
   await expect(page.getByRole('region', { name: 'Top product data' })).toBeVisible();
 });
 
-test('top products follow the filters and stay within the store totals', async ({ page, request }) => {
+test('Top Products follow the filters and stay within the store totals', async ({ page, request }) => {
   await page.goto('/');
   const firstOrders = page.getByRole('region', { name: 'Top product data' }).locator('tbody td').first();
   const before = await firstOrders.textContent();

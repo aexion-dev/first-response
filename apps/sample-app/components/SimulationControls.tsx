@@ -6,7 +6,7 @@ import { rumEnabled } from '@/lib/rum';
 
 const STATUS: Record<Outage, string> = {
   analytics: 'Analytics API is returning 503',
-  products: 'Top products API is returning 503',
+  products: 'Top Products API is returning 503',
 };
 
 type Props = { initialOutage: Outage | null; onChange: () => void };

@@ -23,7 +23,7 @@ export type ApiErrorBody = { error: { code: string; message: string; errorId: st
 
 export const OUTAGE_COOKIE = 'sample_app_outage';
 
-/** What the simulation breaks: the whole analytics API, or only its top products endpoint. */
+/** What the simulation breaks: the whole analytics API, or only its Top Products endpoint. */
 export type Outage = 'analytics' | 'products';
 
 export function parseOutage(cookie: string | undefined): Outage | null {

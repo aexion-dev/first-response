@@ -10,17 +10,17 @@ export function TopProducts({ query }: { query: Query }) {
 
   return (
     <section className="card" aria-labelledby="products-title">
-      <h2 id="products-title">Top products</h2>
+      <h2 id="products-title">Top Products</h2>
       {state.status === 'error' ? (
         <ErrorMessage
-          title="We couldn’t load your top products"
+          title="We couldn’t load your Top Products"
           heading="h3"
           errorId={state.errorId}
           onRetry={reload}
         />
       ) : !state.last ? (
         <div role="status">
-          <span className="visually-hidden">Loading top products</span>
+          <span className="visually-hidden">Loading Top Products</span>
           <div className="skeleton skeleton-table" aria-hidden="true" />
         </div>
       ) : (

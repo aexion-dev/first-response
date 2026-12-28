@@ -8,7 +8,7 @@ export type Endpoints = {
 
 const NAMES: Record<keyof Endpoints, string> = {
   '/api/analytics': 'Analytics API',
-  '/api/top-products': 'Top products API',
+  '/api/top-products': 'Top Products API',
 };
 
 export class ApiError extends Error {
