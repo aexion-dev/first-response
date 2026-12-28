@@ -21,6 +21,8 @@ export type ReleaseOverview = {
     author: string;
     baseBranch: string;
     headBranch: string;
+    /** The latest commit in the pull request. */
+    headCommit: string;
     description: string;
     additions: number;
     deletions: number;
@@ -47,6 +49,7 @@ export async function getReleaseOverview(): Promise<ReleaseOverview> {
         author: pr.user.login,
         baseBranch: pr.base.ref,
         headBranch: pr.head.ref,
+        headCommit: pr.head.sha,
         description: pr.body ?? '',
         additions: pr.additions,
         deletions: pr.deletions,

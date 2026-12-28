@@ -1,17 +1,10 @@
 import { Button } from '@datadog/druids/form/Button';
-import { MessageBox } from '@datadog/druids/misc/MessageBox';
 import { StatusPill } from '@datadog/druids/pills/StatusPill';
 import { Text } from '@datadog/druids/typography/Text';
-import { useQuery } from '@tanstack/react-query';
-import { useEffect } from 'react';
 import Markdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
-import {
-    getReleaseOverview,
-    type ChangedFile,
-    type ReleaseOverview as Release,
-} from './pullRequest.backend';
+import type { ChangedFile, ReleaseOverview as Release } from './pullRequest.backend';
 
 const STATE = {
     open: { label: 'Open', level: 'success' },
@@ -38,41 +31,7 @@ const markdown: Components = {
     ),
 };
 
-export function ReleaseOverview() {
-    const { data, error, isFetching, refetch } = useQuery({
-        queryKey: ['release'],
-        queryFn: () => getReleaseOverview(),
-        retry: false,
-    });
-
-    // Backend errors include stack traces, which belong in the console, not on the page.
-    useEffect(() => {
-        if (error) console.error(error);
-    }, [error]);
-
-    if (data) return <Overview release={data} />;
-    if (error && !isFetching) {
-        return (
-            <div role="alert">
-                <MessageBox
-                    level="danger"
-                    title="Couldn’t load the pull request"
-                    marginBottom="md"
-                >
-                    GitHub or the Datadog connection didn’t respond as expected.
-                </MessageBox>
-                <Button label="Try again" onClick={() => void refetch()} />
-            </div>
-        );
-    }
-    return (
-        <Text as="p" role="status">
-            Loading the pull request…
-        </Text>
-    );
-}
-
-function Overview({ release }: { release: Release }) {
+export function ReleaseOverview({ release }: { release: Release }) {
     const state = STATE[release.state];
     const hidden = release.fileCount - release.files.length;
 
