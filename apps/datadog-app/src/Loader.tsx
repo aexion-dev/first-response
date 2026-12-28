@@ -17,7 +17,9 @@ type Props<T> = {
 export function Loader<T>({ name, load, problem, children }: Props<T>) {
     const { data, error, isFetching, refetch } = useQuery({
         queryKey: [name],
-        queryFn: load,
+        // Call it with no arguments. TanStack Query passes its own, and those cannot be sent
+        // out of the frame Datadog runs the app in.
+        queryFn: () => load(),
         retry: false,
     });
 
