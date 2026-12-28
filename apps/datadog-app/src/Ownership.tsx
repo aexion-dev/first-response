@@ -15,12 +15,11 @@ const ACTION = {
 
 type Props = {
     entries: CatalogEntry[];
-    finished: boolean;
-    onFinish: () => void;
     onBack: () => void;
+    onNext: () => void;
 };
 
-export function Ownership({ entries, finished, onFinish, onBack }: Props) {
+export function Ownership({ entries, onBack, onNext }: Props) {
     const parts = sortForTeam(entries, MY_TEAM);
     const titles = new Map(parts.map(({ name, title }) => [name, title]));
 
@@ -89,11 +88,7 @@ export function Ownership({ entries, finished, onFinish, onBack }: Props) {
 
             <div className="step-actions">
                 <Button label="Back" onClick={onBack} />
-                {finished ? (
-                    <Text role="status">You’ve finished this step.</Text>
-                ) : (
-                    <Button label="Finish" isPrimary onClick={onFinish} />
-                )}
+                <Button label="Continue" isPrimary onClick={onNext} />
             </div>
         </article>
     );

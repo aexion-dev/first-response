@@ -19,8 +19,6 @@ export type Question = {
     prompt: string;
     options: string[];
     correctOption: number;
-    /** The code the answer relies on. It is not shown, only checked. */
-    basedOn: Evidence;
     explanation: string;
 };
 
@@ -30,7 +28,6 @@ export type Analysis = {
     commit: string;
     summary: string;
     findings: Finding[];
-    questions: Question[];
 };
 
 /** The chosen option for each question ID. */
@@ -46,11 +43,6 @@ export function checkBasis(finding: Finding, files: Files): FindingBasis {
         finding.evidence.length > 0 &&
         finding.evidence.every((item) => findQuote(item, files) !== null);
     return found ? finding.basis : 'unsupported';
-}
-
-/** A question is only fair while the code its answer relies on is still in the change. */
-export function usableQuestions(questions: Question[], files: Files): Question[] {
-    return questions.filter(({ basedOn }) => findQuote(basedOn, files) !== null);
 }
 
 export function isComplete(questions: Question[], answers: Answers): boolean {

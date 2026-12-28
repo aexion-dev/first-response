@@ -160,6 +160,53 @@ body {
     margin-top: 12px;
 }
 
+.screenshot {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    margin-top: 12px;
+    border: 1px solid rgb(128 128 128 / 30%);
+    border-radius: 4px;
+}
+
+.recorded {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 16px;
+    margin: 12px 0 0;
+}
+
+.recorded dt {
+    font-weight: bold;
+}
+
+.recorded dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.finding h4 + .prose {
+    margin-top: 12px;
+}
+
+.message {
+    max-width: 80ch;
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border-left: 3px solid rgb(128 128 128 / 50%);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.message p {
+    margin: 0;
+}
+
+.message p + p {
+    margin-top: 12px;
+}
+
 .finding-title {
     display: flex;
     flex-wrap: wrap;
@@ -289,61 +336,89 @@ body {
 
 .step-nav {
     margin-bottom: 24px;
-    border-bottom: 1px solid rgb(128 128 128 / 30%);
 }
 
 .steps {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 24px;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
+/* The bars of neighboring steps join into one line. */
 .step {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 8px;
-    padding: 8px 0 12px;
+    width: 100%;
+    height: 100%;
+    padding: 12px 12px 8px 0;
     border: 0;
-    border-bottom: 3px solid transparent;
+    border-top: 3px solid rgb(128 128 128 / 40%);
     background: none;
     color: inherit;
     font: inherit;
+    line-height: 16px;
+    text-align: left;
     cursor: pointer;
 }
 
-.step[aria-current] {
-    border-bottom-color: currentcolor;
+.step-done,
+.step-current {
+    border-top-color: var(--ui-interaction-primary);
+}
+
+.step:disabled {
+    color: var(--ui-text-disabled);
+    cursor: not-allowed;
+}
+
+.step:enabled:hover .step-label {
+    text-decoration: underline;
+}
+
+.step[aria-current] .step-label {
     font-weight: bold;
 }
 
-.step-mark {
-    display: grid;
-    place-items: center;
-    width: 22px;
-    height: 22px;
-    border: 1px solid currentcolor;
-    border-radius: 50%;
-    font-size: 12px;
+.step-icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.5;
 }
 
-.step-done .step-mark {
-    border-color: #2a7e41;
-    background: #2a7e41;
-    color: #fff;
+.step-done .step-icon,
+.step-current .step-icon {
+    color: var(--ui-interaction-primary);
+}
+
+.step-half {
+    fill: currentcolor;
+    stroke: none;
 }
 
 .step-short {
     display: none;
-    margin: 0 0 12px;
+    margin: 4px 0 0;
 }
 
-/* The full list doesn't fit on a phone. Back, Continue and Skip still reach every step. */
 @media (width < 700px) {
-    .steps {
-        display: none;
+    .step {
+        min-height: 44px;
+    }
+
+    .step-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 
     .step-short {
