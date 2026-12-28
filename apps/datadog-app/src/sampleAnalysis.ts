@@ -135,7 +135,7 @@ export const sampleAnalysis: Analysis = {
             id: 'main-figures-fail',
             prompt: 'A customer opens the dashboard and the main figures fail to load. Datadog shows an error for them, but none for Top products. What does that tell you about Top products?',
             options: [
-                'Nothing yet, because the page never asked for its data',
+                'Nothing, because Top products never loads when the main figures fail first',
                 'It’s working, or Datadog would show an error',
                 'It’s broken, and Datadog lost the error',
                 'It’s still loading, and will appear soon',
