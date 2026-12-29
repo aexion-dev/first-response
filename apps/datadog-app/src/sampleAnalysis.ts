@@ -4,53 +4,54 @@ const DASHBOARD = 'apps/sample-app/components/Dashboard.tsx';
 const TOP_PRODUCTS = 'apps/sample-app/components/TopProducts.tsx';
 const ANALYTICS_ROUTE = 'apps/sample-app/app/api/analytics/route.ts';
 const PRODUCTS_ROUTE = 'apps/sample-app/app/api/top-products/route.ts';
+const CLIENT = 'apps/sample-app/lib/client.ts';
 const ANALYTICS = 'apps/sample-app/lib/analytics.ts';
 const USE_API_DATA = 'apps/sample-app/lib/useApiData.ts';
 
 /** Prepared in advance for one pull request. No AI service is called. */
 export const sampleAnalysis: Analysis = {
     pullRequest: 1,
-    commit: 'ccd9281',
+    commit: '697e167',
     summary:
-        'This change adds a Top products panel to the store dashboard. The panel loads its own data once the main figures are on screen. It also shares some code with the main figures, so a change made for one can affect the other.',
+        'This change adds a Top Products panel to the store dashboard. The panel loads its own data once the main analytics are on screen. It also shares some code with the main analytics, so a change made for one can affect the other.',
     findings: [
         {
             id: 'panel-failure',
-            title: 'If Top products breaks, the rest of the dashboard keeps working',
+            title: 'If Top Products breaks, the rest of the dashboard keeps working',
             customerSees:
-                'An error message and a Try again button inside the Top products panel. The main figures, chart and channels still work.',
+                'An error message and a Try again button inside the Top Products panel. The main analytics, chart and channels still work.',
             nextStep:
                 'Treat it as a problem with one feature, not a full outage, and say so if you ask another team for help.',
             basis: 'seen',
             evidence: [
                 {
-                    note: 'Top products loads its own data, separately from the main figures.',
+                    note: 'Top Products loads its own data, separately from the main analytics.',
                     path: TOP_PRODUCTS,
                     quote: "const { state, reload } = useApiData('/api/top-products', query);",
                 },
                 {
-                    note: 'Top products has its own error message.',
+                    note: 'Top Products has its own error message.',
                     path: TOP_PRODUCTS,
-                    quote: 'title="We couldn’t load your top products"',
+                    quote: 'title="We couldn’t load your Top Products"',
                 },
             ],
         },
         {
             id: 'load-order',
-            title: 'If the main figures fail, Top products disappears too',
+            title: 'If the main analytics fail, Top Products disappears too',
             customerSees:
-                'One error message in place of the main figures, the chart, the channels and Top products.',
+                'One error message in place of the main analytics, the chart, the channels and Top Products.',
             nextStep:
-                'Deal with the main figures first. Datadog won’t show a Top products error, but that doesn’t mean Top products is healthy. The page never asked for its data.',
+                'Deal with the main analytics first. Datadog won’t show a Top Products error, but that doesn’t mean Top Products is healthy. The page never asked for its data.',
             basis: 'seen',
             evidence: [
                 {
-                    note: 'Top products only appears after the main figures have loaded.',
+                    note: 'Top Products only appears after the main analytics have loaded.',
                     path: DASHBOARD,
                     quote: '<TopProducts query={state.last.query} />',
                 },
                 {
-                    note: 'The main figures have their own error message.',
+                    note: 'The main analytics have their own error message.',
                     path: DASHBOARD,
                     quote: 'title="We couldn’t load your analytics"',
                 },
@@ -58,25 +59,30 @@ export const sampleAnalysis: Analysis = {
         },
         {
             id: 'shared-code',
-            title: 'A fix for Top products could break the main figures',
+            title: 'A fix for Top Products could break the main analytics',
             customerSees:
-                'Wrong or missing figures across the dashboard, not only in Top products.',
+                'Wrong or missing analytics across the dashboard, not only in Top Products.',
             nextStep:
-                'After any change to lib/api.ts or lib/analytics.ts, including one made by AI, test the main figures as well as Top products.',
+                'After any change to lib/client.ts, lib/api.ts or lib/analytics.ts, including one made by AI, test the main analytics as well as Top Products.',
             basis: 'seen',
             evidence: [
                 {
-                    note: 'The main figures are sent by respond(), a function in lib/api.ts.',
+                    note: 'The page asks for the main analytics and Top Products with the same line of code.',
+                    path: CLIENT,
+                    quote: 'const response = await fetch(`${endpoint}?range=${range}&region=${region}`, { signal });',
+                },
+                {
+                    note: 'The main analytics are sent by respond(), a function in lib/api.ts.',
                     path: ANALYTICS_ROUTE,
                     quote: "return respond(request, ['analytics'], getAnalytics);",
                 },
                 {
-                    note: 'Top products is sent by the same function.',
+                    note: 'Top Products is sent by the same function.',
                     path: PRODUCTS_ROUTE,
                     quote: "return respond(request, ['analytics', 'products'], getTopProducts);",
                 },
                 {
-                    note: 'Top products is calculated from the main figures.',
+                    note: 'Top Products is calculated from the main analytics.',
                     path: ANALYTICS,
                     quote: 'const { orders: total } = getAnalytics(range, region, now).totals;',
                 },
@@ -84,7 +90,7 @@ export const sampleAnalysis: Analysis = {
         },
         {
             id: 'slow-response',
-            title: 'A very slow Top products service could go unnoticed',
+            title: 'A very slow Top Products service could go unnoticed',
             customerSees: 'A loading placeholder that may never finish, with no error message.',
             nextStep:
                 'Ask whoever runs the hosting whether very slow requests are cut off. Then slow the service down in a test and watch the panel.',

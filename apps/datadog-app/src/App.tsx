@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import type { Answers } from './analysis';
 import { ErrorSearch } from './ErrorSearch';
+import { INCIDENTS } from './incidents';
 import { Loader } from './Loader';
 import { Ownership } from './Ownership';
 import { getOwnership } from './ownership.backend';
@@ -31,9 +32,11 @@ function App() {
     // starts over.
     const [finished, setFinished] = useState<StepId[]>([]);
     const [answers, setAnswers] = useState<Answers>({});
+    const [incident, setIncident] = useState(0);
+    const [checked, setChecked] = useState<string[]>([]);
 
     const content = useRef<HTMLDivElement>(null);
-    const view = showErrors ? 'errors' : step;
+    const view = showErrors ? 'errors' : step === 'incident' ? `incident-${incident}` : step;
     const shown = useRef(view);
     useEffect(() => {
         if (shown.current === view) return;
@@ -58,6 +61,12 @@ function App() {
     function goOn(next: StepId) {
         finish(step);
         setStep(next);
+    }
+
+    function checkIncident() {
+        const all = [...checked, INCIDENTS[incident].id];
+        setChecked(all);
+        if (INCIDENTS.every(({ id }) => all.includes(id))) finish('incident');
     }
 
     function renderStep(release: Release) {
@@ -112,11 +121,16 @@ function App() {
                     <ErrorSearch />
                 ) : step === 'incident' ? (
                     <PracticeIncident
+                        key={incident}
+                        index={incident}
                         answers={answers}
-                        submitted={finished.includes('incident')}
+                        submitted={checked.includes(INCIDENTS[incident].id)}
                         onAnswersChange={setAnswers}
-                        onSubmit={() => finish('incident')}
-                        onBack={() => setStep('ownership')}
+                        onSubmit={checkIncident}
+                        onBack={() =>
+                            incident > 0 ? setIncident(incident - 1) : setStep('ownership')
+                        }
+                        onNext={() => setIncident(incident + 1)}
                     />
                 ) : step === 'ownership' ? (
                     <Loader

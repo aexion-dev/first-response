@@ -41,8 +41,7 @@ export function Ownership({ entries, onBack, onNext }: Props) {
             ) : (
                 <>
                     <Text as="p" className="prose">
-                        If something breaks, this is who acts. Your current team is:{' '}
-                        <strong>{teamName(MY_TEAM)}</strong>
+                        Your current team is: <strong>{teamName(MY_TEAM)}</strong>
                     </Text>
                     {parts.map((part) => {
                         const action = ACTION[responsibility(part, MY_TEAM)];
