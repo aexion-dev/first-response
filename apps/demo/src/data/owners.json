@@ -1,0 +1,26 @@
+[
+    {
+        "dependsOn": [],
+        "description": "Supplies the main analytics data feed.",
+        "name": "demo-store-analytics",
+        "owner": "backend-team",
+        "title": "Analytics Data API"
+    },
+    {
+        "dependsOn": [
+            "demo-store-analytics",
+            "demo-store-top-products"
+        ],
+        "description": "The customer facing interface.",
+        "name": "demo-store-dashboard",
+        "owner": "experience-engineering",
+        "title": "Dashboard Panels"
+    },
+    {
+        "dependsOn": [],
+        "description": "Supplies the top 5 products for the Top Products panel.",
+        "name": "demo-store-top-products",
+        "owner": "backend-team",
+        "title": "Top Products Data API"
+    }
+]

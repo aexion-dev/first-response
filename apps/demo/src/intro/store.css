@@ -1,0 +1,192 @@
+/* The store dashboard. Based on the sample app's styles, and kept inside .store. */
+.store {
+    --surface: light-dark(#fff, #191919);
+    --text: light-dark(#191919, #efefef);
+    --text-secondary: light-dark(#5f5f5f, #a6a6a6);
+    --grid: light-dark(#e4e4e4, #333);
+    --series-1: light-dark(#257de0, #338ced);
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: light-dark(#fcfcfc, #0b0b0b);
+    color: var(--text);
+}
+
+.store h2,
+.store p,
+.store dl,
+.store dd {
+    margin: 0;
+}
+
+.store h2 {
+    font-size: 1rem;
+}
+
+.store .store-header h2 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.store-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.filters label {
+    display: grid;
+    gap: 4px;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.filters select {
+    min-height: 44px;
+    /* Browsers ignore padding around their own arrow, so this draws one. */
+    appearance: none;
+    padding: 0 36px 0 12px;
+    border: 1px solid light-dark(#8a8a8a, #7a7a7a);
+    border-radius: 6px;
+    background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23808080' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 4 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center;
+    color: var(--text);
+    font: inherit;
+}
+
+.store .card {
+    padding: 16px;
+    border: 1px solid var(--grid);
+    border-radius: 8px;
+    background: var(--surface);
+}
+
+.store .tiles + .card,
+.store .card + .card {
+    margin-top: 12px;
+}
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.store .tiles .card {
+    margin: 0;
+}
+
+.tiles dt {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.tiles dd {
+    font-size: 1.375rem;
+    font-weight: 600;
+}
+
+.chart {
+    height: 220px;
+    margin-top: 12px;
+}
+
+.tooltip {
+    padding: 8px 12px;
+    border: 1px solid var(--grid);
+    border-radius: 6px;
+    background: var(--surface);
+    font-size: 0.875rem;
+}
+
+.store details {
+    margin-top: 12px;
+    font-size: 0.875rem;
+}
+
+.store summary {
+    width: fit-content;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.table-scroll {
+    margin-top: 8px;
+    overflow-x: auto;
+}
+
+.table-tall {
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.store table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.store th,
+.store td {
+    padding: 8px 12px 8px 0;
+    border-bottom: 1px solid var(--grid);
+    font-weight: 500;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.store td {
+    font-weight: normal;
+}
+
+.store th:first-child {
+    text-align: left;
+}
+
+.store th:last-child,
+.store td:last-child {
+    padding-right: 0;
+}
+
+.store thead th {
+    color: var(--text-secondary);
+    white-space: normal;
+    vertical-align: bottom;
+}
+
+.store tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+.store .card-new {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+@media (width >= 960px) {
+    /* Scrolls on its own, so the story beside it stays in view. */
+    .store {
+        max-height: calc(100vh - 64px);
+        overflow-y: auto;
+    }
+}
+
+@media (width < 760px) {
+    .store {
+        padding: 16px;
+    }
+
+    .tiles {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

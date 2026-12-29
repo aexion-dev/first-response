@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <style>
+    .arc { stroke: #0759bd; }
+    .bolt { fill: #0759bd; }
+    @media (prefers-color-scheme: dark) {
+      .arc { stroke: #3b82f6; }
+      .bolt { fill: #60a5fa; }
+    }
+  </style>
+  <g stroke="#38bdf8" stroke-width="15">
+    <path d="M87 13 A67 67 0 0 1 147 73"/>
+    <path class="arc" d="M87 13 A67 67 0 0 1 147 73" transform="rotate(90 80 80)"/>
+    <path d="M87 13 A67 67 0 0 1 147 73" transform="rotate(180 80 80)"/>
+    <path class="arc" d="M87 13 A67 67 0 0 1 147 73" transform="rotate(270 80 80)"/>
+  </g>
+  <path class="bolt" d="M96 35 L47 91 L77 91 L62 128 L115 70 L85 70 Z"/>
+</svg>

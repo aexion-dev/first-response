@@ -1,0 +1,70 @@
+.completed {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px 0;
+}
+
+.completed h1 {
+    margin: 40px 0 12px;
+    font-size: 2rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.completed h2 {
+    margin: 32px 0 12px;
+    font-size: 1.125rem;
+}
+
+.completed h3,
+.completed p {
+    margin: 0;
+}
+
+.completed h3 {
+    font-size: 1rem;
+}
+
+.completed p + p {
+    margin-top: 12px;
+}
+
+.practiced {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.practiced li {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+.practiced li > span {
+    flex: none;
+    width: 16px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.practiced-right > span {
+    color: var(--ui-status-success);
+}
+
+.practiced-missed > span {
+    color: var(--ui-status-danger);
+}
+
+.completed-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+}
