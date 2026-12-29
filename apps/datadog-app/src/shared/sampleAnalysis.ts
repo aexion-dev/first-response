@@ -13,7 +13,7 @@ export const sampleAnalysis: Analysis = {
     pullRequest: 1,
     commit: '697e167',
     summary:
-        'This change adds a Top Products panel to the store dashboard. The panel loads its own data once the main analytics are on screen. It also shares some code with the main analytics, so a change made for one can affect the other.',
+        'This change adds a Top Products panel to the store dashboard. The panel loads its own data after the main analytics are loaded. It also shares some code with the main analytics, so a change made to one can affect the other.',
     findings: [
         {
             id: 'panel-failure',
@@ -21,7 +21,7 @@ export const sampleAnalysis: Analysis = {
             customerSees:
                 'An error message and a Try again button inside the Top Products panel. The main analytics, chart and channels still work.',
             nextStep:
-                'Treat it as a problem with one feature, not a full outage, and say so if you ask another team for help.',
+                'Treat it as a problem with Top Products, not a full outage, and explain that if you ask another team for help.',
             basis: 'seen',
             evidence: [
                 {

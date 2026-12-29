@@ -1,4 +1,4 @@
-export type ReviewStatus = 'approved' | 'changes_requested' | 'none';
+import type { ReviewStatus } from './shared/types';
 
 type Review = { state: string; user?: { login?: string } | null };
 

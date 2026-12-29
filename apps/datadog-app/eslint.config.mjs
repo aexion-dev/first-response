@@ -20,4 +20,18 @@ export default defineConfig([
             globals: globals.browser,
         },
     },
+    {
+        // The public demo uses these files too. DRUIDS is licensed only for use with Datadog.
+        files: ['src/shared/**'],
+        rules: {
+            'no-restricted-imports': [
+                'error',
+                {
+                    patterns: [
+                        { group: ['@datadog/*', '**/*.backend'], message: 'Use "#ui" or a prop.' },
+                    ],
+                },
+            ],
+        },
+    },
 ]);

@@ -1,15 +1,6 @@
 import { listCatalogEntity } from '@datadog/action-catalog/dd/softwarecatalog';
 
-/** One part of the app, as recorded in Datadog's Software Catalog. */
-export type CatalogEntry = {
-    name: string;
-    title: string;
-    description: string;
-    /** Null when nobody has claimed it. */
-    owner: string | null;
-    /** Names of the entries this one needs in order to work. */
-    dependsOn: string[];
-};
+import type { CatalogEntry } from './shared/types';
 
 const text = (value: unknown) =>
     typeof value === 'string' ? value.trim().slice(0, 500) : '';

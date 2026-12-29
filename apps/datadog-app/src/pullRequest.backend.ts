@@ -1,35 +1,9 @@
 import { get, listFiles, listReviews } from '@datadog/action-catalog/github/pulls';
 
-import { GITHUB_CONNECTION_ID, PULL_REQUEST } from './config';
-import { summarizeReviews, type ReviewStatus } from './reviews';
-
-export type ChangedFile = {
-    path: string;
-    previousPath: string | null;
-    status: string;
-    additions: number;
-    deletions: number;
-    /** Missing for binary files and very large changes. */
-    patch: string | null;
-};
-
-export type ReleaseOverview = {
-    title: string;
-    number: number;
-    url: string;
-    state: 'open' | 'draft' | 'merged' | 'closed';
-    author: string;
-    baseBranch: string;
-    headBranch: string;
-    /** The latest commit in the pull request. */
-    headCommit: string;
-    description: string;
-    additions: number;
-    deletions: number;
-    fileCount: number;
-    review: ReviewStatus;
-    files: ChangedFile[];
-};
+import { GITHUB_CONNECTION_ID } from './config';
+import { summarizeReviews } from './reviews';
+import { PULL_REQUEST } from './shared/config';
+import type { ReleaseOverview } from './shared/types';
 
 /** Reads the pull request, its reviews and up to 100 changed files from GitHub. */
 export async function getReleaseOverview(): Promise<ReleaseOverview> {

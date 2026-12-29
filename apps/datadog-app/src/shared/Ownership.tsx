@@ -1,15 +1,12 @@
-import { Button } from '@datadog/druids/form/Button';
-import { MessageBox } from '@datadog/druids/misc/MessageBox';
-import { StatusPill } from '@datadog/druids/pills/StatusPill';
-import { Text } from '@datadog/druids/typography/Text';
+import { Button, StatusPill, Text } from '#ui';
 
 import { MY_TEAM } from './config';
 import { responsibility, sortForTeam, teamName } from './owners';
-import type { CatalogEntry } from './ownership.backend';
+import type { CatalogEntry } from './types';
 
 const ACTION = {
-    yours: { label: 'Yours', level: 'success', advice: 'Fix it.' },
-    other: { label: 'Another team’s', level: 'default', advice: 'Escalate, with evidence.' },
+    yours: { label: 'Your team', level: 'success', advice: 'Fix it.' },
+    other: { label: 'Another team', level: 'default', advice: 'Escalate, with evidence.' },
     unowned: { label: 'No owner', level: 'danger', advice: 'Agree on an owner before this ships.' },
 } as const;
 
@@ -25,10 +22,6 @@ export function Ownership({ entries, onBack, onNext }: Props) {
 
     return (
         <article aria-labelledby="ownership-title">
-            <MessageBox level="warning" marginBottom="lg">
-                <strong>Demo teams.</strong> Owners are read from Datadog’s Software Catalog,
-                but the teams are made up for this demo.
-            </MessageBox>
             <Text as="h2" id="ownership-title" size="xl" weight="bold" marginBottom="md">
                 Who owns what
             </Text>
@@ -40,7 +33,7 @@ export function Ownership({ entries, onBack, onNext }: Props) {
                 </Text>
             ) : (
                 <>
-                    <Text as="p" className="prose">
+                    <Text as="p" className="prose" marginBottom="md">
                         Your current team is: <strong>{teamName(MY_TEAM)}</strong>
                     </Text>
                     {parts.map((part) => {
@@ -56,7 +49,7 @@ export function Ownership({ entries, onBack, onNext }: Props) {
                                     <Text
                                         as="h3"
                                         id={`part-${part.name}`}
-                                        size="md"
+                                        size="lg"
                                         weight="bold"
                                     >
                                         {part.title}

@@ -5,9 +5,10 @@ import topProductsOutage from './assets/top-products-outage.png';
 
 /**
  * The incidents follow the Top Products release in the pull request under review, and each
- * tests one of its scenarios. The errors and screenshots come from real runs of that pull
- * request, saved here so the exercise works the same way every time. The second run used a
- * throwaway copy with a planted mistake. The customer reports and release history are made up.
+ * tests one of its scenarios. The errors come from real runs of that pull request, saved here so
+ * the exercise works the same way every time. The second run used a throwaway copy with a planted
+ * mistake. The screenshots were retaken later with the same errors, after a style change to the
+ * page. The customer reports and release history are made up.
  */
 export type Incident = {
     id: string;
@@ -21,7 +22,8 @@ export type Incident = {
     /** What the run showed, apart from the time and error ID. */
     recorded: { label: string; value: string }[];
     questions: Question[];
-    message: { title: string; paragraphs: (startedAt: string) => string[] };
+    /** An example to send. Leave it out when there is no other team to tell. */
+    message?: { title: string; paragraphs: (startedAt: string) => string[] };
 };
 
 const outageErrorId = '6825ff07-171a-4740-8928-63194dd5117a';
@@ -67,15 +69,15 @@ export const INCIDENTS: Incident[] = [
                 options: [
                     'Undo the Top Products release',
                     'Wait and see if it clears up',
-                    'Escalate to the Backend Team',
+                    'Escalate to the Back-end Team',
                 ],
                 correctOption: 2,
                 explanation:
-                    'The Backend Team owns the analytics service, so only they can bring it back. Undoing your release would remove a working feature and leave the analytics broken. Waiting leaves customers without their analytics while nobody works on it.',
+                    'The Back-end Team owns the analytics service, so only they can bring it back. Undoing your release would remove a working feature and leave the analytics broken. Waiting leaves customers without their analytics while nobody works on it.',
             },
         ],
         message: {
-            title: 'A good message to the Backend Team',
+            title: 'Sample Message to Back-end Team',
             paragraphs: (startedAt) => [
                 `Since ${startedAt}, customers see “We couldn’t load your analytics” instead of their analytics. Several have reported it.`,
                 `Requests to /api/analytics fail with status 503. Example error ID: ${outageErrorId}`,
@@ -112,23 +114,15 @@ export const INCIDENTS: Incident[] = [
                 id: 'rejected-action',
                 prompt: 'What do you do first?',
                 options: [
-                    'Escalate to the Backend Team',
+                    'Escalate to the Back-end Team',
                     'Undo the release, then fix it properly',
                     'Release another quick fix',
                 ],
                 correctOption: 1,
                 explanation:
-                    'Your team owns the dashboard, so this one is yours. Undoing the release is the quickest safe way to bring the analytics back. The Backend Team’s service is working, and another rushed fix could break something else.',
+                    'Your team owns the dashboard, so this one is yours. Undoing the release is the quickest safe way to bring the analytics back. The Back-end Team’s service is working, and another rushed fix could break something else.',
             },
-        ],
-        message: {
-            title: 'A good update for your team',
-            paragraphs: (startedAt) => [
-                `Since ${startedAt}, customers can’t see their analytics. Our latest release caused it: the fix for Top Products also changed how the main analytics are requested.`,
-                `Requests to /api/analytics are rejected with status 400. Example error ID: ${rejectedErrorId}`,
-                'I’m undoing the release now. Before we release again, I’ll test the main analytics as well as Top Products.',
-            ],
-        },
+        ]
     },
     {
         id: 'top-products-outage',
@@ -164,17 +158,17 @@ export const INCIDENTS: Incident[] = [
                 id: 'products-action',
                 prompt: 'What do you do first?',
                 options: [
-                    'Escalate to the Backend Team as a full outage',
-                    'Escalate to the Backend Team, and say only Top Products is affected',
+                    'Escalate to the Back-end Team as a full outage',
+                    'Escalate to the Back-end Team, and say only Top Products is affected',
                     'Undo the Top Products release',
                 ],
                 correctOption: 1,
                 explanation:
-                    'The Backend Team owns the Top Products service. Telling them the rest of the dashboard works helps them judge how urgent it is and where to look. Calling it a full outage could send them to the wrong service, and undoing your release wouldn’t bring theirs back.',
+                    'The Back-end Team owns the Top Products service. Telling them the rest of the dashboard works helps them judge how urgent it is and where to look. Calling it a full outage could send them to the wrong service, and undoing your release wouldn’t bring theirs back.',
             },
         ],
         message: {
-            title: 'A good message to the Backend Team',
+            title: 'A good message to the Back-end Team',
             paragraphs: (startedAt) => [
                 `Since ${startedAt}, customers see “We couldn’t load your Top Products” in the Top Products panel. The rest of the dashboard works.`,
                 `Requests to /api/top-products fail with status 503. Example error ID: ${productsErrorId}`,
