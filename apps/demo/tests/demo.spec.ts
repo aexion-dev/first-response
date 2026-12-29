@@ -196,3 +196,10 @@ test('shows what was missed, goes back, and starts over', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'Changed files' })).toBeVisible();
     await expect(page.getByRole('button', { name: /What could go wrong/ })).toBeDisabled();
 });
+
+test('has an image for shared links', async ({ page, request }) => {
+    await page.goto('/');
+    const address = await page.locator('meta[property="og:image"]').getAttribute('content');
+    const image = await request.get(new URL(address!).pathname);
+    expect(image.headers()['content-type']).toBe('image/png');
+});

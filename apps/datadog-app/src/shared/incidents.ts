@@ -168,7 +168,7 @@ export const INCIDENTS: Incident[] = [
             },
         ],
         message: {
-            title: 'A good message to the Back-end Team',
+            title: 'Sample Message to Back-end Team',
             paragraphs: (startedAt) => [
                 `Since ${startedAt}, customers see “We couldn’t load your Top Products” in the Top Products panel. The rest of the dashboard works.`,
                 `Requests to /api/top-products fail with status 503. Example error ID: ${productsErrorId}`,
