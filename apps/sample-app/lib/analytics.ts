@@ -11,6 +11,7 @@ export type Region = (typeof REGIONS)[number]['id'];
 
 export type Day = { date: string; visitors: number; orders: number; revenue: number };
 export type Channel = { name: string; visitors: number; orders: number };
+export type Product = { name: string; orders: number; revenue: number };
 export type Analytics = {
   totals: { visitors: number; orders: number; revenue: number };
   days: Day[];
@@ -22,6 +23,14 @@ export type ApiErrorBody = { error: { code: string; message: string; errorId: st
 
 export const OUTAGE_COOKIE = 'sample_app_outage';
 
+/** What the simulation breaks: the whole analytics API, or only its Top Products endpoint. */
+export type Outage = 'analytics' | 'products';
+
+export function parseOutage(cookie: string | undefined): Outage | null {
+  if (!cookie) return null;
+  return cookie === 'products' ? 'products' : 'analytics';
+}
+
 // Latin America has no data on purpose, so the empty state is reachable through normal use.
 const REGION_VISITORS: Record<Exclude<Region, 'all'>, number> = { na: 2400, eu: 1500, latam: 0 };
 const CHANNELS = [
@@ -29,6 +38,14 @@ const CHANNELS = [
   { name: 'Direct', share: 0.27, conversion: 0.042 },
   { name: 'Email', share: 0.18, conversion: 0.058 },
   { name: 'Paid social', share: 0.14, conversion: 0.019 },
+];
+// Shares of all orders. Together these stay below the store's total orders and revenue.
+const PRODUCTS = [
+  { name: 'Everyday backpack', share: 0.13, price: 89 },
+  { name: 'Rain jacket', share: 0.08, price: 128 },
+  { name: 'Trail shoes', share: 0.07, price: 110 },
+  { name: 'Water bottle', share: 0.17, price: 28 },
+  { name: 'Wool socks', share: 0.2, price: 18 },
 ];
 const AVERAGE_ORDER = 64;
 const DAY_MS = 86_400_000;
@@ -79,4 +96,14 @@ export function getAnalytics(range: Range, region: Region, now = Date.now()): An
   });
 
   return { totals, days, channels };
+}
+
+/** The five best-selling products for the same generated orders, highest revenue first. */
+export function getTopProducts(range: Range, region: Region, now = Date.now()): Product[] {
+  const { orders: total } = getAnalytics(range, region, now).totals;
+  if (total === 0) return [];
+  return PRODUCTS.map(({ name, share, price }) => {
+    const orders = Math.round(total * share);
+    return { name, orders, revenue: orders * price };
+  }).sort((a, b) => b.revenue - a.revenue);
 }

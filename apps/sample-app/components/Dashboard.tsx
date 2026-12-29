@@ -1,51 +1,17 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { RANGES, REGIONS, type Analytics, type Range, type Region } from '@/lib/analytics';
-import { AnalyticsApiError, fetchAnalytics } from '@/lib/client';
+import { useState } from 'react';
+import { RANGES, REGIONS, type Analytics, type Outage, type Range, type Region } from '@/lib/analytics';
 import { formatMoney, formatNumber, formatPercent } from '@/lib/format';
-import { reportError } from '@/lib/rum';
+import { useApiData, type ApiState, type Query } from '@/lib/useApiData';
+import { ErrorMessage } from './ErrorMessage';
 import { SimulationControls } from './SimulationControls';
+import { TopProducts } from './TopProducts';
 import { VisitorsChart } from './VisitorsChart';
 
-type State =
-  | { status: 'loading'; data?: Analytics }
-  | { status: 'ready'; data: Analytics }
-  | { status: 'error'; errorId: string };
-
-export function Dashboard({ initialOutage }: { initialOutage: boolean }) {
-  const [range, setRange] = useState<Range>(30);
-  const [region, setRegion] = useState<Region>('all');
-  const [attempt, setAttempt] = useState(0);
-  const [state, setState] = useState<State>({ status: 'loading' });
-
-  useEffect(() => {
-    const controller = new AbortController();
-    // Keep the previous figures on screen while new ones load.
-    setState((prev) => ({ status: 'loading', data: 'data' in prev ? prev.data : undefined }));
-
-    fetchAnalytics(range, region, controller.signal)
-      .then((data) => {
-        if (!controller.signal.aborted) setState({ status: 'ready', data });
-      })
-      .catch((cause: unknown) => {
-        if (controller.signal.aborted) return;
-        const error = cause instanceof Error ? cause : new Error(String(cause));
-        const api = error instanceof AnalyticsApiError ? error : undefined;
-        const errorId = api?.errorId ?? crypto.randomUUID();
-        reportError(error, {
-          error_id: errorId,
-          // 0 means no response arrived, for example when the network is down.
-          http_status: api?.status ?? 0,
-          endpoint: '/api/analytics',
-        });
-        setState({ status: 'error', errorId });
-      });
-
-    return () => controller.abort();
-  }, [range, region, attempt]);
-
-  const reload = () => setAttempt((n) => n + 1);
+export function Dashboard({ initialOutage }: { initialOutage: Outage | null }) {
+  const [query, setQuery] = useState<Query>({ range: 30, region: 'all' });
+  const { state, reload } = useApiData('/api/analytics', query);
 
   return (
     <>
@@ -56,7 +22,10 @@ export function Dashboard({ initialOutage }: { initialOutage: boolean }) {
           <div className="filters">
             <label>
               Period
-              <select value={range} onChange={(e) => setRange(Number(e.target.value) as Range)}>
+              <select
+                value={query.range}
+                onChange={(e) => setQuery({ ...query, range: Number(e.target.value) as Range })}
+              >
                 {RANGES.map((r) => (
                   <option key={r} value={r}>
                     Last {r} days
@@ -66,7 +35,10 @@ export function Dashboard({ initialOutage }: { initialOutage: boolean }) {
             </label>
             <label>
               Region
-              <select value={region} onChange={(e) => setRegion(e.target.value as Region)}>
+              <select
+                value={query.region}
+                onChange={(e) => setQuery({ ...query, region: e.target.value as Region })}
+              >
                 {REGIONS.map((r) => (
                   <option key={r.id} value={r.id}>
                     {r.label}
@@ -82,23 +54,21 @@ export function Dashboard({ initialOutage }: { initialOutage: boolean }) {
   );
 }
 
-function Content({ state, onRetry }: { state: State; onRetry: () => void }) {
+function Content({ state, onRetry }: { state: ApiState<Analytics>; onRetry: () => void }) {
   if (state.status === 'error') {
     return (
-      <section className="card message" role="alert">
-        <h2>We couldn’t load your analytics</h2>
-        <p>Try again in a few minutes.</p>
-        <button type="button" onClick={onRetry}>
-          Try again
-        </button>
-        <p className="reference">
-          Error reference <code data-testid="error-id">{state.errorId}</code>
-        </p>
+      <section className="card">
+        <ErrorMessage
+          title="We couldn’t load your analytics"
+          heading="h2"
+          errorId={state.errorId}
+          onRetry={onRetry}
+        />
       </section>
     );
   }
 
-  if (!state.data) {
+  if (!state.last) {
     return (
       <div role="status">
         <span className="visually-hidden">Loading analytics</span>
@@ -112,7 +82,7 @@ function Content({ state, onRetry }: { state: State; onRetry: () => void }) {
     );
   }
 
-  const { totals, days, channels } = state.data;
+  const { totals, days, channels } = state.last.data;
   const loading = state.status === 'loading';
 
   if (days.length === 0) {
@@ -158,6 +128,7 @@ function Content({ state, onRetry }: { state: State; onRetry: () => void }) {
           </table>
         </div>
       </section>
+      <TopProducts query={state.last.query} />
     </div>
   );
 }
