@@ -8,10 +8,10 @@ export function responsibility(entry: CatalogEntry, team: string): Responsibilit
     return entry.owner === team ? 'yours' : 'other';
 }
 
-/** Turns a team handle such as "backend-team" into "Backend team". */
+/** Turns a team handle such as "experience-engineering" into "Experience Engineering". */
 export function teamName(handle: string): string {
-    const words = handle.replace(/-/g, ' ');
-    return words.charAt(0).toUpperCase() + words.slice(1);
+    const words = handle.split('-');
+    return words.map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
 }
 
 const ORDER: Responsibility[] = ['yours', 'other', 'unowned'];

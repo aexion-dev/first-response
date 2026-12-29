@@ -25,8 +25,9 @@ const columns = [
     {
         Header: 'HTTP status',
         id: 'httpStatus',
-        // The sample app sends 0 when no response arrived at all.
-        accessor: (e: CapturedError) => e.httpStatus || 'No response',
+        // The sample app sends 0 when no response arrived, and nothing when no request was involved.
+        accessor: (e: CapturedError) =>
+            e.httpStatus === null ? 'Not a request' : e.httpStatus || 'No response',
     },
     { Header: 'Endpoint', id: 'endpoint', accessor: (e: CapturedError) => e.endpoint },
     { Header: 'Error ID', id: 'errorId', accessor: (e: CapturedError) => e.errorId },
