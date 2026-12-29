@@ -1,0 +1,30 @@
+{
+    "compilerOptions": {
+        "target": "ES2022",
+        "lib": ["ES2022", "DOM", "DOM.Iterable"],
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "types": ["vite/client", "node"],
+        "resolveJsonModule": true,
+        "isolatedModules": true,
+        "noEmit": true,
+        "skipLibCheck": true,
+        "jsx": "react-jsx",
+        "strict": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "paths": {
+            "#ui": ["./src/ui.tsx"],
+            "@shared/*": ["../datadog-app/src/shared/*"],
+            "@/*": ["../sample-app/*"],
+            // Files from the other apps load their packages from this one.
+            "react": ["./node_modules/@types/react"],
+            "react/*": ["./node_modules/@types/react/*"],
+            "@tanstack/react-query": ["./node_modules/@tanstack/react-query"],
+            "react-markdown": ["./node_modules/react-markdown"],
+            "recharts": ["./node_modules/recharts"],
+            "remark-gfm": ["./node_modules/remark-gfm"]
+        }
+    },
+    "include": ["src", "tests", "*.config.ts"]
+}

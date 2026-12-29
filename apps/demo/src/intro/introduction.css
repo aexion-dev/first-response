@@ -1,0 +1,95 @@
+.intro {
+    display: grid;
+    gap: 32px;
+}
+
+.intro-story .app-name {
+    margin-bottom: 40px;
+}
+
+.intro-story h1 {
+    margin: 0 0 16px;
+    font-size: 2rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+/* Focused by script to move the reader, so it needs no outline. */
+.intro-story h1:focus {
+    outline: none;
+}
+
+.intro-story p {
+    max-width: 60ch;
+    margin: 0 0 12px;
+}
+
+.intro-story .intro-note {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+}
+
+.intro-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.request {
+    margin: 16px 0;
+}
+
+.request figcaption {
+    margin-bottom: 4px;
+    font-weight: 650;
+}
+
+.request blockquote,
+.pull-request {
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+.pull-request {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 16px;
+}
+
+.pull-request span {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+}
+
+.build-steps {
+    display: grid;
+    gap: 6px;
+    margin: 16px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.build-steps li::before {
+    content: '✓' / '';
+    margin-right: 10px;
+    color: var(--ui-status-success);
+    font-weight: bold;
+}
+
+@media (width >= 960px) {
+    .intro {
+        grid-template-columns: minmax(300px, 2fr) minmax(0, 5fr);
+        align-items: start;
+        gap: 40px;
+    }
+
+    .intro-story {
+        padding-top: 24px;
+    }
+}
