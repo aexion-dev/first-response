@@ -1,7 +1,7 @@
 import type { ExplainedCode } from './analysis';
 import { PULL_REQUEST } from './config';
 import { findQuote } from './evidence';
-import type { ReleaseOverview } from './pullRequest.backend';
+import type { ReleaseOverview } from './types';
 
 type Props = { evidence: ExplainedCode; release: ReleaseOverview };
 
@@ -18,6 +18,8 @@ export function CodeQuote({ evidence, release }: Props) {
             <figcaption>
                 {line === null ? (
                     `Not found in ${evidence.path}`
+                ) : release.url === null ? (
+                    `${evidence.path}, line ${line}`
                 ) : (
                     <a href={url} target="_blank" rel="noreferrer">
                         {evidence.path}, line {line}

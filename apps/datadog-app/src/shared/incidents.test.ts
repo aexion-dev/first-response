@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 
-import { isErrorId } from './errorId';
+import { isErrorId } from '../errorId';
 import { INCIDENTS } from './incidents';
 import { sampleAnalysis } from './sampleAnalysis';
 
@@ -26,9 +26,9 @@ test('the right answers are not always in the same place', () => {
     }
 });
 
-test('every incident can be found in Captured errors, and its message quotes that error', () => {
+test('every incident can be found in Captured errors, and any message quotes that error', () => {
     for (const { errorId, message } of INCIDENTS) {
         expect(isErrorId(errorId)).toBe(true);
-        expect(message.paragraphs('').join()).toContain(errorId);
+        if (message) expect(message.paragraphs('').join()).toContain(errorId);
     }
 });

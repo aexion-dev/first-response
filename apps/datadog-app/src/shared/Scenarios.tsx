@@ -1,25 +1,24 @@
-import { StatusPill } from '@datadog/druids/pills/StatusPill';
-import { Text } from '@datadog/druids/typography/Text';
+import { StatusPill, Text } from '#ui';
 
 import { checkBasis, type Finding } from './analysis';
 import { CodeQuote } from './CodeQuote';
-import type { ReleaseOverview } from './pullRequest.backend';
+import type { ReleaseOverview } from './types';
 import { sampleAnalysis } from './sampleAnalysis';
-import { SampleNotice } from './SampleNotice';
 
 const BASIS = {
-    seen: { label: 'Seen in the code', level: 'default' },
+    seen: { label: 'Verified in code', level: 'success' },
     assumption: { label: 'Assumption', level: 'default' },
     unsupported: { label: 'Code not found', level: 'danger' },
 } as const;
 
-export function Scenarios({ release }: { release: ReleaseOverview }) {
+type Props = { release: ReleaseOverview };
+
+export function Scenarios({ release }: Props) {
     // Assumptions stay in the analysis but are hidden for now.
     const scenarios = sampleAnalysis.findings.filter(({ basis }) => basis === 'seen');
 
     return (
         <article aria-labelledby="code-title">
-            <SampleNotice release={release} />
             <Text as="h2" id="code-title" size="xl" weight="bold" marginBottom="md">
                 What could go wrong with this change
             </Text>
@@ -47,7 +46,7 @@ function FindingCard({ finding, release }: { finding: Finding; release: ReleaseO
             aria-labelledby={`finding-${finding.id}`}
         >
             <div className="finding-title">
-                <Text as="h4" id={`finding-${finding.id}`} weight="bold" size="md">
+                <Text as="h4" id={`finding-${finding.id}`} weight="bold" size="lg">
                     {finding.title}
                 </Text>
                 <StatusPill level={basis.level} isSoft>
@@ -63,7 +62,7 @@ function FindingCard({ finding, release }: { finding: Finding; release: ReleaseO
                 </strong>{' '}
                 {finding.nextStep}
             </p>
-            {/* Closed at first: the code is proof for those who want it, not required reading. */}
+
             <details className="finding-code">
                 <summary>Show the code behind this</summary>
                 {finding.evidence.map((item) => (

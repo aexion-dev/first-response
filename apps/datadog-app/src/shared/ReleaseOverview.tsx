@@ -1,10 +1,9 @@
-import { Button } from '@datadog/druids/form/Button';
-import { StatusPill } from '@datadog/druids/pills/StatusPill';
-import { Text } from '@datadog/druids/typography/Text';
+import { Button, StatusPill, Text } from '#ui';
+import { useState } from 'react';
 import Markdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
-import type { ChangedFile, ReleaseOverview as Release } from './pullRequest.backend';
+import type { ChangedFile, ReleaseOverview as Release } from './types';
 
 const STATE = {
     open: { label: 'Open', level: 'success' },
@@ -31,9 +30,17 @@ const markdown: Components = {
     ),
 };
 
-export function ReleaseOverview({ release }: { release: Release }) {
+/** How many changed files show before "View all". */
+const FIRST_FILES = 4;
+
+type Props = { release: Release };
+
+export function ReleaseOverview({ release }: Props) {
     const state = STATE[release.state];
-    const hidden = release.fileCount - release.files.length;
+    const [showAll, setShowAll] = useState(false);
+    const files = showAll ? release.files : release.files.slice(0, FIRST_FILES);
+    // GitHub sends a limited number of files for very large pull requests.
+    const missing = release.fileCount - release.files.length;
 
     return (
         <article aria-labelledby="release-title">
@@ -57,7 +64,9 @@ export function ReleaseOverview({ release }: { release: Release }) {
                         <code>{release.baseBranch}</code>
                     </Text>
                 </div>
-                <Button href={release.url} isExternal label="Open in GitHub" />
+                {release.url && (
+                    <Button href={release.url} isExternal label="Open in GitHub" />
+                )}
             </header>
 
             <dl className="release-facts">
@@ -101,12 +110,21 @@ export function ReleaseOverview({ release }: { release: Release }) {
                 <Text as="h3" id="files-title" weight="bold" size="lg">
                     Changed files
                 </Text>
-                {release.files.map((file) => (
+                {files.map((file) => (
                     <FileChange key={file.path} file={file} />
                 ))}
-                {hidden > 0 && (
+                {release.files.length > FIRST_FILES && (
+                    <button
+                        type="button"
+                        className="text-button"
+                        onClick={() => setShowAll(!showAll)}
+                    >
+                        {showAll ? 'Show fewer files' : `View all ${release.files.length} files`}
+                    </button>
+                )}
+                {missing > 0 && (
                     <Text as="p" variant="secondary" marginTop="md">
-                        {hidden} more files are only shown in GitHub.
+                        {missing} more files are only shown in GitHub.
                     </Text>
                 )}
             </section>

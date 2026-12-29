@@ -1,6 +1,4 @@
-import { Button } from '@datadog/druids/form/Button';
-import { MessageBox } from '@datadog/druids/misc/MessageBox';
-import { Text } from '@datadog/druids/typography/Text';
+import { Button, Text } from '#ui';
 import type { FormEvent } from 'react';
 
 import { isComplete, type Answers } from './analysis';
@@ -18,6 +16,8 @@ type Props = {
     onSubmit: () => void;
     onBack: () => void;
     onNext: () => void;
+    /** Adds a Finish button to the last scenario. */
+    onFinish?: () => void;
 };
 
 export function PracticeIncident({
@@ -28,6 +28,7 @@ export function PracticeIncident({
     onSubmit,
     onBack,
     onNext,
+    onFinish,
 }: Props) {
     const incident = INCIDENTS[index];
     const { questions, screenshot, message } = incident;
@@ -42,17 +43,15 @@ export function PracticeIncident({
 
     return (
         <form onSubmit={submit} aria-labelledby="incident-title">
-            <MessageBox level="warning" marginBottom="lg">
-                <strong>Simulated incident.</strong> We caused this failure on purpose in a copy of the
-                sample app. The screenshot and the error are real recordings of it. The customer
-                reports and the releases are made up.
-            </MessageBox>
-            <Text as="h2" id="incident-title" size="xl" weight="bold" marginBottom="md">
+            <Text as="h2" id="incident-title" size="md" marginBottom="md">
                 Scenario {index + 1} of {INCIDENTS.length}
             </Text>
-            <p className="prose">
-                <strong>The alert:</strong> {incident.alert}
-            </p>
+            <Text as="h3" id="overview-title" weight="bold" size="lg">
+                Overview
+            </Text>
+            <Text as="h4" id="incident-text" size="lg" marginBottom="md">
+                {incident.alert}
+            </Text>
 
             <section className="release-section" aria-labelledby="investigate-title">
                 <Text as="h3" id="investigate-title" weight="bold" size="lg">
@@ -95,7 +94,7 @@ export function PracticeIncident({
                 />
             </section>
 
-            {submitted && (
+            {submitted && message && (
                 <section className="release-section" aria-labelledby="review-title">
                     <Text as="h3" id="review-title" weight="bold" size="lg">
                         {message.title}
@@ -126,7 +125,13 @@ export function PracticeIncident({
                 {submitted && !isLast && (
                     <Button label="Next scenario" isPrimary onClick={onNext} />
                 )}
-                {submitted && isLast && <Text>You’ve finished every step.</Text>}
+                {submitted &&
+                    isLast &&
+                    (onFinish ? (
+                        <Button label="Finish" isPrimary onClick={onFinish} />
+                    ) : (
+                        <Text>You’ve finished every step.</Text>
+                    ))}
             </div>
         </form>
     );

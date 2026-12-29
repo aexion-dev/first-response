@@ -1,6 +1,4 @@
-import { Button } from '@datadog/druids/form/Button';
-import { MessageBox } from '@datadog/druids/misc/MessageBox';
-import { Text } from '@datadog/druids/typography/Text';
+import { Button, MessageBox, Text } from '#ui';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, type ReactNode } from 'react';
 

@@ -1,4 +1,4 @@
-import { Text } from '@datadog/druids/typography/Text';
+import { Text } from '#ui';
 import { useEffect, useRef } from 'react';
 
 import { isCorrect, type Answers, type Question } from './analysis';

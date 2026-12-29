@@ -2,6 +2,9 @@
     "name": "first-response",
     "version": "0.0.1",
     "private": true,
+    "imports": {
+        "#ui": "./src/ui.ts"
+    },
     "scripts": {
         "dev": "npx datadog-apps dev",
         "dev:verify": "npx datadog-apps dev --verify",

@@ -1,0 +1,463 @@
+/* Only for the name beside the logo. The license is next to the file. */
+@font-face {
+    font-family: 'IBM Plex Sans';
+    font-weight: 600;
+    src: url('./assets/fonts/ibm-plex-sans-600.woff2') format('woff2');
+}
+
+.release-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.release-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    margin: 24px 0 32px;
+}
+
+.release-facts dt {
+    margin-bottom: 4px;
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+.release-facts dd {
+    margin: 0;
+}
+
+.release-section {
+    margin-top: 32px;
+}
+
+.release-section > h3 {
+    margin-bottom: 12px;
+}
+
+.description {
+    max-width: 80ch;
+    line-height: 1.5;
+    overflow-x: auto;
+}
+
+.description h4,
+.description h5 {
+    margin: 20px 0 6px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.description p,
+.description ul,
+.description table {
+    margin: 0 0 12px;
+}
+
+.description ul {
+    padding-left: 20px;
+    list-style: disc;
+}
+
+.description table {
+    border-collapse: collapse;
+}
+
+.description th,
+.description td {
+    padding: 6px 16px 6px 0;
+    border-bottom: 1px solid rgb(128 128 128 / 30%);
+    text-align: left;
+    vertical-align: top;
+}
+
+.file {
+    border: 1px solid rgb(128 128 128 / 30%);
+    border-radius: 4px;
+}
+
+.file + .file {
+    margin-top: 8px;
+}
+
+/* An action that looks like a link, so it doesn't compete with the main button. */
+.text-button {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.file summary {
+    padding: 8px 12px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.file summary span {
+    margin-left: 12px;
+    white-space: nowrap;
+}
+
+.file-size {
+    font-variant-numeric: tabular-nums;
+}
+
+.file pre {
+    margin: 0;
+    padding: 8px 0;
+    border-top: 1px solid rgb(128 128 128 / 30%);
+    overflow-x: auto;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.file pre span {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+    padding: 0 12px;
+}
+
+/* The + and - at the start of each line carry the meaning. Color only supports it. */
+.line-added {
+    background: rgb(46 160 67 / 15%);
+}
+
+.line-removed {
+    background: rgb(248 81 73 / 15%);
+}
+
+.line-position {
+    opacity: 0.75;
+}
+
+.prose {
+    max-width: 80ch;
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+.finding {
+    padding: 16px;
+    border: 1px solid rgb(128 128 128 / 30%);
+    border-radius: 4px;
+}
+
+.assumption {
+    border-style: dashed;
+}
+
+.finding + .finding {
+    margin-top: 12px;
+}
+
+.screenshot {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    margin-top: 12px;
+    border: 1px solid rgb(128 128 128 / 30%);
+    border-radius: 4px;
+}
+
+.recorded {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 16px;
+    margin: 12px 0 0;
+}
+
+.recorded dt {
+    font-weight: bold;
+}
+
+.recorded dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.finding h4 + .prose {
+    margin-top: 12px;
+}
+
+.message {
+    max-width: 80ch;
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border-left: 3px solid rgb(128 128 128 / 50%);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.message p {
+    margin: 0;
+}
+
+.message p + p {
+    margin-top: 12px;
+}
+
+.finding-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 18px;
+}
+
+.finding-code summary {
+    width: fit-content;
+    cursor: pointer;
+}
+
+.finding-code[open] summary {
+    margin-bottom: 12px;
+}
+
+.quote {
+    min-width: 0;
+    margin: 0 0 12px;
+}
+
+.quote span {
+    line-height: 1.5;
+}
+
+.quote code {
+    display: block;
+    margin: 4px 0;
+    padding: 8px 12px;
+    border-radius: 4px;
+    background: rgb(128 128 128 / 12%);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    font-size: 12px;
+}
+
+/* Focused by script to move the reader, so it needs no outline. */
+.focus-target:focus {
+    outline: none;
+}
+
+.finding h3,
+.finding h4 {
+    margin: 0;
+}
+
+.quote figcaption {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.finding fieldset {
+    min-width: 0;
+    margin: 16px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.choice {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    justify-items: start;
+    gap: 4px 8px;
+    margin-bottom: 4px;
+    padding: 6px 8px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.choice > strong {
+    grid-column: 2;
+}
+
+.choice-right {
+    border-color: var(--ui-status-success);
+    background: var(--ui-status-success-soft);
+}
+
+.choice-wrong {
+    border-color: var(--ui-status-danger);
+    background: var(--ui-status-danger-soft);
+}
+
+.explanation {
+    margin-top: 12px;
+}
+
+.step-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.result {
+    margin-bottom: 24px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Browser link colors are too dark for the dark theme. */
+.description a,
+.quote a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.app-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.app-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.app-name h1,
+.app-name span {
+    margin: 0;
+    font:
+        600 22px/1 'IBM Plex Sans',
+        system-ui,
+        sans-serif;
+}
+
+/* These are the light theme's blues. Each app sets its own for the dark theme. */
+.logo {
+    --logo-arc: #0759bd;
+    --logo-bolt: #0759bd;
+    flex: none;
+    width: 32px;
+    height: 32px;
+}
+
+.logo-light-arc {
+    stroke: #38bdf8;
+}
+
+.logo-dark-arc {
+    stroke: var(--logo-arc);
+}
+
+.logo-bolt {
+    fill: var(--logo-bolt);
+}
+
+.step-nav {
+    margin-bottom: 24px;
+}
+
+.steps {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* The bars of neighboring steps join into one line. */
+.step {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    padding: 12px 12px 8px 0;
+    border: 0;
+    border-top: 3px solid rgb(128 128 128 / 40%);
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: 16px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.step-done,
+.step-current {
+    border-top-color: var(--ui-interaction-primary);
+}
+
+.step:disabled {
+    color: var(--ui-text-disabled);
+    cursor: not-allowed;
+}
+
+.step:enabled:hover .step-label {
+    text-decoration: underline;
+}
+
+.step[aria-current] .step-label {
+    font-weight: bold;
+}
+
+.step-icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.5;
+}
+
+.step-done .step-icon,
+.step-current .step-icon {
+    color: var(--ui-interaction-primary);
+}
+
+.step-half {
+    fill: currentcolor;
+    stroke: none;
+}
+
+.step-short {
+    display: none;
+    margin: 4px 0 0;
+}
+
+@media (width < 700px) {
+    .step {
+        min-height: 44px;
+    }
+
+    .step-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .step-short {
+        display: block;
+    }
+}

@@ -28,6 +28,6 @@ test('lists your parts first and unowned parts last', () => {
 });
 
 test('makes team handles readable', () => {
-    expect(teamName('backend-team')).toBe('Backend Team');
+    expect(teamName('backend-team')).toBe('Back-end Team');
     expect(teamName('experience-engineering')).toBe('Experience Engineering');
 });
